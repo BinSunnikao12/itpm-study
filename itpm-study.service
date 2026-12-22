@@ -1,0 +1,30 @@
+[Unit]
+Description=Information System Project Manager Study
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/itpm-study/current
+ExecStart=/data/itpm-study/node /data/itpm-study/current/server.js
+Environment=PORT=8900
+Environment=HOST=0.0.0.0
+Environment=NODE_ENV=production
+DynamicUser=yes
+StateDirectory=itpm-study
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
