@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://101.34.249.120:8900/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>http://101.34.249.120:8900/community/</loc><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>http://101.34.249.120:8900/community/topic/cost-schedule.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>http://101.34.249.120:8900/community/topic/case-essay.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>http://101.34.249.120:8900/community/topic/study-plan.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>http://101.34.249.120:8900/community/topic/knowledge-map.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>http://101.34.249.120:8900/#bank/paper</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#bank/chapter</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#bank/case</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#bank/essay</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#topics/10</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#topics/11</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#topics/15</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#topics/17</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>http://101.34.249.120:8900/#topics/formula</loc><changefreq>weekly</changefreq><priority>0.75</priority></url>
+</urlset>

@@ -592,7 +592,7 @@ function route() {
   else if (p && page==='record' && record) result(p,record,true);
   else if (page==='home') home();
   else main.innerHTML = empty('这份记录暂时无法打开','返回首页','home');
-  $('footer').innerHTML = `<div class="wrap footer-in"><span>高项备考 · 信息系统项目管理师</span><button class="textbtn" data-act="source">题库与考试说明 ${icon('circle-help')}</button></div>`;
+  $('footer').innerHTML = `<div class="wrap footer-in"><span>高项备考 · 信息系统项目管理师</span><span><a class="textbtn" href="/community/">备考社区 ${icon('book-open')}</a><button class="textbtn" data-act="source">题库与考试说明 ${icon('circle-help')}</button></span></div>`;
   document.title = (main.querySelector('h1')?.textContent||'学习首页')+' · 高项备考';
   window.scrollTo(0,0);
 }

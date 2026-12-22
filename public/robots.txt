@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: http://101.34.249.120:8900/sitemap.xml
