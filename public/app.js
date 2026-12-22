@@ -43,6 +43,10 @@ const progress = p => get('attempt:' + p.id);
 const activeClass = b => b ? ' active' : '';
 const percent = (a,b) => b ? Math.round(a*100/b) : 0;
 const words = s => Array.from(s.replace(/\s/g,'')).length;
+function resetPageScroll() {
+  main.scrollTop = 0;
+  window.scrollTo(0,0);
+}
 function toast(message) {
   $('toast').textContent = message;
   $('toast').hidden = false;
@@ -454,7 +458,7 @@ function move(index) {
   current.a.index = index;
   persistAttempt();
   renderExam();
-  window.scrollTo(0,0);
+  resetPageScroll();
 }
 function confirmSubmit() {
   const {p,a} = current;
@@ -598,13 +602,14 @@ function route() {
   else main.innerHTML = empty('这份记录暂时无法打开','返回首页','home');
   $('footer').innerHTML = `<div class="wrap footer-in"><a href="/community/">高项备考 · 学习社区</a><button class="textbtn" data-act="source">题库与考试说明 ${icon('circle-help')}</button></div>`;
   document.title = page==='home'?homeTitle:(main.querySelector('h1')?.textContent||'学习首页')+' · 高项备考';
-  window.scrollTo(0,0);
+  resetPageScroll();
 }
 function refresh() {
   if (current) renderExam();
   else {
-    const scroll = window.scrollY;
+    const scroll = main.scrollTop || window.scrollY;
     route();
+    main.scrollTop = scroll;
     window.scrollTo(0,scroll);
   }
 }

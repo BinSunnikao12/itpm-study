@@ -686,3 +686,51 @@ dialog[open] { animation:appear .14s ease-out }
   html { scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   main, footer { scroll-margin-bottom: calc(78px + env(safe-area-inset-bottom)); }
 }
+
+/* Desktop app shell: fixed header, internal content scroll, hidden scrollbar */
+@media (min-width: 981px) {
+  html { height: 100%; overflow: hidden; }
+  body {
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body > header {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 74px;
+    z-index: 60;
+  }
+  body > main {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: calc(100dvh - 122px);
+    margin: 74px 0 48px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  body > main::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  body > footer {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    height: 48px;
+    min-height: 48px;
+    width: 100%;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  body > footer .footer-in {
+    width: min(1216px, calc(100% - 112px));
+    height: 100%;
+    padding: 0;
+    margin: 0 auto;
+  }
+}
