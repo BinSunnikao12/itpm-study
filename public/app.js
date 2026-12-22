@@ -17,6 +17,7 @@ const statusNames = {connecting:'正在连接',saving:'正在同步',saved:'已�
 const {get,set,list} = Progress;
 const main = $('main');
 const dialog = $('dialog');
+const homeTitle = document.title;
 const all = new Map();
 const items = new Map();
 let catalog = [];
@@ -63,7 +64,9 @@ function header() {
   const selected = ['exam','result'].includes(page) ? 'bank' : page;
   $('header').innerHTML = `<div class="wrap header-in">
     <a href="#home" class="brand"><img src="media/icon.png" alt="">高项备考</a>
-    <nav>${nav.map(([id,label,ico])=>`<a class="${selected===id?'current':''}" href="#${id}">${icon(ico)}${label}</a>`).join('')}</nav>
+    <nav aria-label="主导航">${nav.map(([id,label,ico])=>`<a class="${selected===id?'current':''}" href="#${id}">${icon(ico)}${label}</a>`).join('')}
+      <a href="/community/">${icon('compass')}备考社区</a>
+    </nav>
     <div class="utility">
       <button data-act="search" class="search" aria-label="搜索题目和知识点">${icon('search')}<span>搜索题目、知识点</span><kbd>/</kbd></button>
       <button class="iconbtn" data-act="cloud" id="cloud" aria-label="同步学习存档"></button>
@@ -169,7 +172,8 @@ function bank() {
 }
 function topicCards(t,preview=false) {
   return `<div class="point-head"><h2><small>第 ${t.chapter} 章</small>${esc(t.title)}</h2>${preview?'':`<a class="outline" href="#exam/c${t.chapter}">章节练习 ${icon('arrow-right')}</a>`}</div>
-    ${t.cards.map(c=>`<article class="point"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p></article>`).join('')}`;
+    ${t.cards.map(c=>`<article class="point"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p></article>`).join('')}
+    ${preview?'':`<a class="chapter-link" href="/community/topic/chapter-${t.chapter}.html">${icon('compass')}本章自测与讨论 ${icon('arrow-right')}</a>`}`;
 }
 function knowledge() {
   const formula = section==='formula';
@@ -558,7 +562,7 @@ function source() {
     <p><a target="_blank" rel="noopener" href="https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md">AndyNull 题库和来源说明</a> · <a target="_blank" rel="noopener" href="https://github.com/xmgzxmgz/ruankao-cli">ruankao-cli</a> · <a target="_blank" rel="noopener" href="https://github.com/wujiaming88/awesome-ruankao">awesome-ruankao</a></p>
     <p>来自 awesome-ruankao 的解析、攻略及其改编部分按 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 分享。本站补写了 2026 年题目解析，重编了部分计算和英语题。</p>
     <h3>练习计时</h3><p>高级资格综合知识与案例分析连考 240 分钟，综合知识最长 150 分钟。本站分科限时练习按 150、90 和 120 分钟设置，节选和章节按每题 2 分钟。正式考试安排以当次通知和准考证为准。</p>
-      <p><a target="_blank" rel="noopener" href="https://www.ruankao.org.cn/">中国计算机技术职业资格网</a> · <a target="_blank" rel="noopener" href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202508/t20250827_4184783.html">考试时长说明</a> · <a target="_blank" rel="noopener" href="https://phei.com.cn/module/goods/wssd_content.jsp?bookid=66606">章节参考</a> · <a target="_blank" rel="noopener" href="https://m.cnitpm.com/pm2/193564bil7f87d92.html">2026 论文主题参考</a></p>
+      <p><a target="_blank" rel="noopener" href="https://www.ruankao.org.cn/">中国计算机技术职业资格网</a> · <a target="_blank" rel="noopener" href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202508/t20250827_4184783.html">考试时长说明</a> · <a href="/community/chapters/">章节参考</a> · <a target="_blank" rel="noopener" href="https://m.cnitpm.com/pm2/193564bil7f87d92.html">2026 论文主题参考</a></p>
       <p><a href="media/lucide.LICENSE.txt" target="_blank">Lucide 图标</a> · <a href="media/dm-sans.LICENSE.txt" target="_blank">DM Sans 字体</a></p>
     </div>`,true);
 }
@@ -592,8 +596,8 @@ function route() {
   else if (p && page==='record' && record) result(p,record,true);
   else if (page==='home') home();
   else main.innerHTML = empty('这份记录暂时无法打开','返回首页','home');
-  $('footer').innerHTML = `<div class="wrap footer-in"><span>高项备考 · 信息系统项目管理师</span><span><a class="textbtn" href="/community/">备考社区 ${icon('book-open')}</a><button class="textbtn" data-act="source">题库与考试说明 ${icon('circle-help')}</button></span></div>`;
-  document.title = (main.querySelector('h1')?.textContent||'学习首页')+' · 高项备考';
+  $('footer').innerHTML = `<div class="wrap footer-in"><a href="/community/">高项备考 · 学习社区</a><button class="textbtn" data-act="source">题库与考试说明 ${icon('circle-help')}</button></div>`;
+  document.title = page==='home'?homeTitle:(main.querySelector('h1')?.textContent||'学习首页')+' · 高项备考';
   window.scrollTo(0,0);
 }
 function refresh() {

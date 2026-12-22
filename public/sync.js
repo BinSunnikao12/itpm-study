@@ -69,6 +69,8 @@ const Progress = (() => {
     if (body) headers['Content-Type'] = 'application/json';
     const response = await fetch('/api/progress', {
       method: body ? 'POST' : 'GET', headers, body,
+      // Keep small progress updates alive when navigating to a community page.
+      keepalive: !!body && new Blob([body]).size < 65536,
       signal: AbortSignal.timeout(9000), cache: 'no-store'
     });
     if (!response.ok && response.status !== 409) throw new Error('无法连接到学习存档');
