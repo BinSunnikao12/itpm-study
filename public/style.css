@@ -694,8 +694,6 @@ dialog[open] { animation:appear .14s ease-out }
     height: 100%;
     min-height: 100%;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
   }
   body > header {
     position: fixed;
@@ -703,13 +701,10 @@ dialog[open] { animation:appear .14s ease-out }
     height: 74px;
     z-index: 60;
   }
-  body > main {
-    flex: 1 1 auto;
-    width: 100%;
-    max-width: none;
+  body > main.wrap {
     min-height: 0;
     height: calc(100dvh - 122px);
-    margin: 74px 0 48px;
+    margin: 74px auto 48px;
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
